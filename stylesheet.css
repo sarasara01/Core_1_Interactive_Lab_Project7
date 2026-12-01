@@ -1,0 +1,307 @@
+
+#stickers {
+	position: absolute;
+	inset: 0;
+	pointer-events: none;
+    z-index: 3;
+	}
+
+#word {
+	margin-top: 100px;
+	font-weight: normal;
+	text-align: center;
+    z-index: 3;
+    font-family: "p22-arts-and-crafts-hunter", sans-serif;
+	}
+
+.refresh {
+    font-size: 14px;
+    padding: 10px;
+    z-index: 6;
+    position: absolute;
+    text-align: center;
+    margin: auto;
+    margin-top: -200px;
+    margin-left: 48%;
+    margin-right: 42%;
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #f3f3f3;
+    color:#222831;
+    border: none;
+}
+.refresh:hover {
+    transform: scale(1.1);
+    background-color: #222831;
+    color: #f3f3f3;
+    cursor: pointer;
+}
+
+.sticker {
+	position: absolute;
+    padding: 30px;
+	text-align: center;
+    z-index: 3;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 15px;
+    line-height: 20px;
+    opacity: 80%;
+    animation-iteration-count: 1;
+    }
+
+    @keyframes popUp {
+            0% {
+                transform: scale(1);
+            }
+            20% {
+                transform: scale(1.2);
+            }
+            100% {
+                transform: scale(1);
+            }
+    }
+
+    @keyframes popupPulse {
+            0% {
+                transform: scale(1);
+                rotate: 0deg;
+            }
+            30% {
+                transform: scale(1.1);
+                rotate: -5deg;
+            }
+
+            60% {
+                transform: scale(1.1);
+                rotate: 5deg;
+            }
+            100% {
+                transform: scale(1);
+                rotate: 0deg;
+            }
+    }
+
+.centerButton {
+    position: absolute;
+    margin-top: -475px;
+    display: flex;
+    margin-left: 49%;
+    margin-right: 51%;
+    z-index: 5;
+	width: 40px;
+	height: 40px;
+	border-radius: 50%;
+    font-family: Arial, Helvetica, sans-serif;
+    color: #f3f3f3;
+    font-size: 10px;
+    text-align: center;
+    padding: 8px;
+    background-color: #222831;
+    border: none;
+}
+
+.centerButton:hover {
+    transform: scale(1.1);
+    animation: spinVinyl 2s linear infinite;
+    cursor: pointer;
+}
+
+h1 {
+    font-size: 70px;
+    margin: auto;
+    display: flex;
+    justify-content: center;
+    text-align: center;
+    font-family: "p22-arts-and-crafts-hunter", sans-serif;
+    font-weight: 400;
+    font-style: normal;
+    letter-spacing: -15px;
+    color: #6AB0AF;
+}
+
+.hand {
+    position: absolute;
+    z-index: 4;
+    left: 50%;
+    bottom: 50%;                 /* starts at the center of the page, points up */
+    width: 10px;
+    background: #222831;
+    border-radius: 50px;
+    transform-origin: bottom;    /* rotates around its bottom end */
+  }
+
+#hour   { 
+    height: 250px;
+    transform: rotate(90deg);    /* 3 o'clock */
+  }
+
+#minute {
+    height: 300px;
+    transform: rotate(180deg);   /* 30 minutes */
+  }
+
+#second {
+    height: 350px;
+    background-color: #222831;
+    transform: rotate(270deg);   /* 45 seconds */
+    }
+
+* {
+	box-sizing: border-box;
+	margin: 0;
+	padding: 0;
+		}
+
+#poster {
+	display: grid;
+    background-color: #F9F9F9;
+    position: absolute;
+    z-index: 1;
+    margin-top: -1200px;
+	}
+
+.cell {
+	align-items: center;
+	display: flex;
+    font-family: "p22-arts-and-crafts-hunter", sans-serif;
+    font-weight: 400;
+    font-style: normal;
+	justify-content: center;
+	overflow: hidden;
+    border-radius: 50%;
+    opacity: 70%;
+		}
+            @keyframes spinVinyl {
+            0% {transform: rotate(0deg);
+                 }
+            100% {transform: rotate(360deg);
+                 }
+                }
+
+            @keyframes cellPulse {
+            0% {
+                transform: scale(1);
+            }
+            80% {
+                transform: scale(1.4);
+            }
+            100% {
+                transform: scale(1);
+            }
+        }
+
+.cell:hover {
+    transform: scale(150%);
+    transition-property: transform;
+    transition-duration: 0.3s;
+    transition-timing-function: ease-in-out;
+        }
+
+#digitalclock {
+    position: absolute;
+    display: flex;
+    margin-left: 15px;
+    margin-right: 175px;
+    z-index: 2;
+    text-align: center;
+    margin-top: -750px;
+    font-size: 550px;
+    letter-spacing: -100px;
+    font-family: Arial, Helvetica, sans-serif;
+    font-style: bold;
+    color: #f3f3f3;
+    text-shadow: 0 0 10px #ffffff;
+}
+
+#mini-header {
+    position: absolute;
+    margin-left: 30%;
+    margin-right: 20%;
+    margin-top: 300px;
+    display: flex;
+    text-align: center;
+    color: #222831;
+    letter-spacing: 5px;
+    font-size: 50px;
+}
+
+.wave-header {
+    position: absolute;
+    margin-left: 35%;
+    margin-right: 20%;
+    margin-top: 200px;
+    display: flex;
+    text-align: center;
+    color: #222831;
+    letter-spacing: 15px;
+    font-size: 50px;
+}
+
+
+.wave-header span {
+    display: inline-block;
+    font-size: 100px;
+    animation: wave 2s ease-in-out infinite;
+}
+
+.wave-header span:nth-child(1) {
+    animation-delay: 0s;
+}
+.wave-header span:nth-child(2) {
+    animation-delay: 0.2s;
+}
+.wave-header span:nth-child(3) {
+    animation-delay: 0.4s;
+}
+.wave-header span:nth-child(4) {
+    animation-delay: 0.6s;
+}
+.wave-header span:nth-child(5) {
+    animation-delay: 0.8s;
+}
+.wave-header span:nth-child(6) {
+    animation-delay: 1s;
+}
+
+@keyframes wave {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-20px);
+    }
+}
+
+#clocklink {
+    font-size: 14px;
+    padding: 10px;
+    z-index: 6;
+    margin-top: 650px;
+    position: absolute;
+    text-align: center;
+    margin-left: 60%;
+    margin-right: 20%;
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #f3f3f3;
+    color:#222831;
+    border: none;
+}
+
+#clocklink:hover {
+    transform: scale(1.1);
+    background-color: #222831;
+    color: #f3f3f3;
+    cursor: pointer;
+}
+
+h2 {
+    font-family: Arial, Helvetica, sans-serif;
+    position: absolute;
+    display: flex;
+    margin-left: 40%;
+    margin-right: 40%;
+    margin-top: 450px;
+    font-size: 12px;
+    line-height: 20px;
+    font-weight: normal;
+    text-align: justify;
+}

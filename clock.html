@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Clock</title>
+<link rel="stylesheet" href="stylesheet.css">
+<link rel="stylesheet" href="https://use.typekit.net/nnr4uoc.css">
+<link rel="stylesheet" href="https://use.typekit.net/pmx3idr.css">
+</head>
+<body>
+
+<h1> TICK TICK TICK TICK TICK </h1>
+<h1> TICK TICK TICK TICK TICK </h1>
+<h1> TICK TICK TICK TICK TICK </h1>
+<h1> TICK TICK TICK TICK TICK </h1>
+<h1> TICK TICK TICK TICK TICK </h1>
+<h1> TICK TICK TICK TICK TICK </h1>
+<h1> TICK TICK TICK TICK TICK </h1>
+<h1> TICK TICK TICK TICK TICK </h1>
+<h1> TICK TICK TICK TICK TICK </h1>
+  <div class="hand" id="hour"></div>
+  <div class="hand" id="minute"></div>
+  <div class="hand" id="second"></div>
+    <div id="clock"></div>
+    <div id="poster"></div>
+	<div id="stickers"></div>
+    <div id="digitalclock"></div>
+<button class="centerButton" onclick="addSticker()">stop it?</button>
+<button class="refresh" onclick="window.location.reload()">bored?</button>
+
+
+<script>
+
+
+//sticker button//
+		var word = document.querySelector("#word");
+		var stickers = document.querySelector("#stickers");
+		var colorsStickers = ["#222831", "#EEEEEE"];
+        var colorWords = ["#FFF5F5", "#F7D6D0", "#4A4A4A", "#E2B4BD", "#FBF5A7", "#FF97D0", "#FF62BB", "#B331F1","#00105B", "#6061B6", "#C9B5E0", "#FCF9EC", "#FF76CE", "#E0F9B5", "#94FFD8", "#CDF0EA", "#4635B1", "#B771E5", "#AEEA94", "#FFFBCA","#70FFD2", "#FFFC8C", "#FFCC4D", "#FF9137" ];
+        var textWords = ["non-stop!", "always going", "u bored yet?", "booooring", "can we start scrolling yet"]
+
+        function addSticker() {
+			var sticker = document.createElement("div");
+			sticker.className = "sticker";
+			sticker.textContent = randomFrom (textWords);
+			sticker.style.backgroundColor = colorsStickers[Math.floor(Math.random() * colors.length)];
+			sticker.style.top = Math.random() * 85 + "%";
+			sticker.style.left = Math.random() * 85 + "%";
+            sticker.style.color = randomFrom (colorWords);
+            sticker.style.animation = "popUp 0.25s ease-in-out"; 
+            sticker.style.animation = "popupPulse 2s linear infinite";
+			stickers.appendChild(sticker);
+		}
+
+//digital clock//
+
+  const digitalclock = document.getElementById("digitalclock");
+  
+
+  // Show the current time and change the style
+  function updateDigitalclock() {
+    const now = new Date();
+    const hours = now.getHours();      // 0–23
+    const minutes = now.getMinutes();  // 0–59
+    const seconds = now.getSeconds();  // 0–59
+    
+
+    digitalclock.textContent = `${hours}:${minutes}:${seconds}`;
+    
+  }
+
+  updateDigitalclock();                    // show the time right away
+  setInterval(updateDigitalclock, 1000);   // then check again every second
+
+
+//clock//
+  const clock = document.getElementById("clock");
+  const hourHand = document.getElementById("hour");
+  const minuteHand = document.getElementById("minute");
+  const secondHand = document.getElementById("second");
+
+  // Turn the hands to the current time
+  function updateClock() {
+    const now = new Date();
+    const hours = now.getHours();      // 0–23
+    const minutes = now.getMinutes();  // 0–59
+    const seconds = now.getSeconds();  // 0–59
+
+    const secondAngle = seconds * 6;                   // 360 / 60 = 6 degrees per second
+    const minuteAngle = minutes * 6;                // 360 / 60 = 6 degrees per minute
+    const hourAngle = hours * 30 + minutes / 2;   // 30 per hour, plus a little per minute
+
+    minuteHand.style.transform = `rotate(${minuteAngle}deg)`;
+    hourHand.style.transform = `rotate(${hourAngle}deg)`;
+    secondHand.style.transform = `rotate(${secondAngle}deg)`;
+
+     if (seconds === 0) {
+      changeColors();
+    }
+  }
+
+
+  updateClock();                    // set the hands right away
+  setInterval(updateClock, 1000);   // then check again every second
+
+
+//background//
+  	    var columns = 25;
+		var rows = 20;
+		var cellSize = 70;
+        var palettes = [
+         ["#FFF5F5", "#F7D6D0", "#4A4A4A", "#E2B4BD"],
+         ["#FBF5A7", "#FF97D0", "#FF62BB", "#B331F1"],
+         ["#00105B", "#6061B6", "#C9B5E0", "#FCF9EC"],
+         ["#FF76CE", "#E0F9B5", "#94FFD8", "#CDF0EA"],
+         ["#4635B1", "#B771E5", "#AEEA94", "#FFFBCA"],
+         ["#70FFD2", "#FFFC8C", "#FFCC4D", "#FF9137"], ];
+        var colors = randomFrom(palettes);
+		var words = ["tick", "tock", "⏱︎ ", "⌛︎"];
+		var textChance = 0.5;
+        var wordColorChance = 1;
+        var cellSizeOverlap1 = 0.2;
+        var cellSizeOverlap2 = 0.1;
+        var cellSizeOverlap3 = 0.05;
+        var cellSpin = 0.5;
+        var longercellSpin = 0.2;
+        var wordFontChange = 0.5;
+        var cellSquare = 0.05;
+        var cellPulse = 0.1;
+        var cellPulselonger = 0.2;
+
+
+		// --- HELPER FUNCTIONS ---
+		function randomInt(min, max) {
+			return Math.floor(Math.random() * (max - min + 1)) + min;
+		}
+
+		function randomFrom(array) {
+			return array[Math.floor(Math.random() * array.length)];
+		}
+
+        function changeColors() {
+         var digitalClock = document.getElementById("digitalclock")
+                digitalClock.style.color = randomFrom (colors);
+             colors = randomFrom(palettes);
+
+            var digitalClock = document.getElementById("digitalclock");
+                digitalClock.style.color = randomFrom(colors);
+            var cells = document.querySelectorAll(".cell");
+              for (var i = 0; i < cells.length; i++) {
+               cells[i].style.backgroundColor = randomFrom(colors);
+             cells[i].style.color = randomFrom(colors);
+        }
+}
+
+		// --- background poster ---
+		var poster = document.querySelector("#poster");
+		poster.style.gridTemplateColumns = "repeat(" + columns + ", " + cellSize + "px)";
+		poster.style.width = (columns * cellSize) + "px";
+
+
+		for (var row = 0; row < rows; row++) {
+			for (var col = 0; col < columns; col++) {
+				var div = document.createElement("div");
+				div.className = "cell";
+				div.style.backgroundColor = randomFrom(colors);
+				div.style.height = cellSize + "px";
+				div.style.width = cellSize + "px";
+
+
+				if (Math.random() < textChance) {
+					div.textContent = randomFrom(words);
+					div.style.fontSize = randomInt(20, 80) + "px";
+				}
+
+				if (Math.random() < wordColorChance) {
+				div.style.color = randomFrom(colors);
+				}
+
+                if (Math.random () < cellSizeOverlap1) {
+                    div.style.transform = "scale(300%)";
+                }
+                
+                if (Math.random () < cellSizeOverlap2) {
+                    div.style.transform = "scale(450%)";
+                }
+
+                if (Math.random () < cellSizeOverlap3) {
+                    div.style.transform = "scale(600%)";
+                }
+
+                if (Math.random () < cellSpin) {
+                    div.style.animation = "spinVinyl 5s linear infinite";
+                }
+                if (Math.random () < longercellSpin) {
+                    div.style.animation = "spinVinyl 10s linear infinite";
+                }
+                if (Math.random ()< wordFontChange) {
+                    div.style.fontFamily = "archive-matrix, sans-serif";
+                }
+                if (Math.random ()< cellSquare) {
+                    div.style.borderRadius = "0%";
+                }
+                if (Math.random ()< cellPulse) {
+                    div.style.animation = "cellPulse 1s linear infinite";
+                }
+
+                if (Math.random ()< cellPulselonger) {
+                    div.style.animation = "cellPulse 10s linear infinite";
+                }
+
+				poster.appendChild(div);
+			}
+		}
+</script>
+
+</body>
+</html>
